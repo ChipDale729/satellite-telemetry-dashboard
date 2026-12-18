@@ -1,0 +1,244 @@
+:root {
+  --black: #000;
+  --panel: #111;
+  --border: #2a2a2a;
+  --text: #fff;
+  --muted: #8c8c8c;
+  --healthy: #3ccf7a;
+  --warning: #f5b53d;
+  --critical: #ff4d4d;
+
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--black);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+h1 {
+  font-size: 1.25rem;
+}
+
+h2 {
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 1.5rem;
+  padding: 1.5rem;
+}
+
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 1.25rem;
+  min-width: 0; /* lets the table scroll instead of stretching the grid */
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+input,
+select {
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--text);
+  background: var(--black);
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.6rem;
+  color-scheme: dark; /* dark date picker and number spinners */
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--text);
+}
+
+button {
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--black);
+  background: var(--text);
+  border: 1px solid var(--text);
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--black);
+  color: var(--text);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.field-error,
+.error {
+  color: var(--critical);
+  font-size: 0.8rem;
+}
+
+.error {
+  margin: 0 0 1rem;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+th,
+td {
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+th {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.muted,
+.empty {
+  color: var(--muted);
+}
+
+.status {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.status-healthy {
+  color: var(--healthy);
+}
+
+.status-warning {
+  color: var(--warning);
+}
+
+.status-critical {
+  color: var(--critical);
+}
+
+.delete-button,
+.cancel-button,
+.confirm-delete-button {
+  font-size: 0.7rem;
+  padding: 0.3rem 0.6rem;
+  color: var(--muted);
+  background: transparent;
+  border-color: var(--border);
+}
+
+.delete-button:hover {
+  color: var(--critical);
+  border-color: var(--critical);
+  background: transparent;
+}
+
+.row-actions {
+  display: inline-flex;
+  gap: 0.4rem;
+}
+
+.confirm-delete-button {
+  color: var(--critical);
+  border-color: var(--critical);
+}
+
+.confirm-delete-button:hover {
+  color: var(--black);
+  background: var(--critical);
+}
+
+.cancel-button:hover {
+  color: var(--text);
+  border-color: var(--text);
+  background: transparent;
+}
+
+.sort-button {
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.sort-button:hover {
+  color: var(--text);
+  background: transparent;
+}
