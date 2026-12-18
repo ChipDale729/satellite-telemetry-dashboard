@@ -206,6 +206,12 @@ th {
   background: transparent;
 }
 
+/* wide enough for Confirm + Cancel, so the other columns don't shift */
+.actions {
+  width: 12rem;
+  text-align: right;
+}
+
 .row-actions {
   display: inline-flex;
   gap: 0.4rem;
@@ -241,4 +247,40 @@ th {
 .sort-button:hover {
   color: var(--text);
   background: transparent;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.panel-heading h2 {
+  margin-bottom: 0;
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--border);
+  border-top-color: var(--text);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  color: var(--muted);
 }

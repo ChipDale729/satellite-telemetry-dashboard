@@ -1,46 +1,24 @@
 import { useState } from 'react'
-import type { Telemetry } from '../api'
-
-type SortField = 'timestamp' | 'altitude' | 'velocity'
+import type { Sort, SortField, Telemetry } from '../api'
 
 interface Props {
   entries: Telemetry[]
   loading: boolean
+  sort: Sort
+  onSort: (field: SortField) => void
   onDelete: (id: number) => void
 }
 
-export default function TelemetryTable({ entries, loading, onDelete }: Props) {
-  const [sortBy, setSortBy] = useState<SortField>('timestamp')
-  const [sortDir, setSortDir] = useState<'asc' | 'desc'>('desc')
+export default function TelemetryTable({ entries, loading, sort, onSort, onDelete }: Props) {
   const [confirmingId, setConfirmingId] = useState<number | null>(null)
 
-  function toggleSort(field: SortField) {
-    if (sortBy === field) {
-      setSortDir((dir) => (dir === 'asc' ? 'desc' : 'asc'))
-    } else {
-      setSortBy(field)
-      setSortDir(field === 'timestamp' ? 'desc' : 'asc')
-    }
-  }
-
-  if (loading && entries.length === 0) {
-    return <p className="empty">Loading telemetry...</p>
-  }
-
   if (entries.length === 0) {
-    return <p className="empty">No telemetry to show.</p>
+    // the spinner next to the heading covers the loading case
+    return loading ? null : <p className="empty">No telemetry to show.</p>
   }
-
-  const sorted = [...entries].sort((a, b) => {
-    const cmp =
-      sortBy === 'timestamp'
-        ? Date.parse(a.timestamp) - Date.parse(b.timestamp)
-        : a[sortBy] - b[sortBy]
-    return sortDir === 'asc' ? cmp : -cmp
-  })
 
   function sortLabel(field: SortField, label: string) {
-    const arrow = sortBy === field ? (sortDir === 'asc' ? ' ▲' : ' ▼') : ''
+    const arrow = sort.sortBy === field ? (sort.order === 'asc' ? ' ▲' : ' ▼') : ''
     return `${label}${arrow}`
   }
 
@@ -52,26 +30,26 @@ export default function TelemetryTable({ entries, loading, onDelete }: Props) {
             <th>ID</th>
             <th>Satellite ID</th>
             <th>
-              <button type="button" className="sort-button" onClick={() => toggleSort('timestamp')}>
+              <button type="button" className="sort-button" onClick={() => onSort('timestamp')}>
                 {sortLabel('timestamp', 'Timestamp (UTC)')}
               </button>
             </th>
             <th className="number">
-              <button type="button" className="sort-button" onClick={() => toggleSort('altitude')}>
+              <button type="button" className="sort-button" onClick={() => onSort('altitude')}>
                 {sortLabel('altitude', 'Altitude (km)')}
               </button>
             </th>
             <th className="number">
-              <button type="button" className="sort-button" onClick={() => toggleSort('velocity')}>
+              <button type="button" className="sort-button" onClick={() => onSort('velocity')}>
                 {sortLabel('velocity', 'Velocity (km/s)')}
               </button>
             </th>
             <th>Health status</th>
-            <th></th>
+            <th className="actions"></th>
           </tr>
         </thead>
         <tbody>
-          {sorted.map((entry) => (
+          {entries.map((entry) => (
             <tr key={entry.id}>
               <td className="muted">{entry.id}</td>
               <td>{entry.satelliteId}</td>
@@ -81,7 +59,7 @@ export default function TelemetryTable({ entries, loading, onDelete }: Props) {
               <td>
                 <span className={`status status-${entry.status}`}>{entry.status}</span>
               </td>
-              <td>
+              <td className="actions">
                 {confirmingId === entry.id ? (
                   <span className="row-actions">
                     <button

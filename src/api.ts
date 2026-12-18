@@ -20,8 +20,30 @@ export interface Filters {
   status: HealthStatus | '' // '' means all statuses
 }
 
-export async function getTelemetry(filters: Filters): Promise<Telemetry[]> {
-  const params = new URLSearchParams()
+export type SortField = 'timestamp' | 'altitude' | 'velocity'
+
+export interface Sort {
+  sortBy: SortField
+  order: 'asc' | 'desc'
+}
+
+export interface TelemetryPage {
+  items: Telemetry[]
+  total: number // matching entries across all pages
+}
+
+export async function getTelemetry(
+  filters: Filters,
+  sort: Sort,
+  limit: number,
+  offset: number,
+): Promise<TelemetryPage> {
+  const params = new URLSearchParams({
+    sortBy: sort.sortBy,
+    order: sort.order,
+    limit: String(limit),
+    offset: String(offset),
+  })
   if (filters.satelliteId.trim()) params.set('satelliteId', filters.satelliteId.trim())
   if (filters.status) params.set('status', filters.status)
 
