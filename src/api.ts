@@ -74,7 +74,12 @@ async function errorMessage(response: Response): Promise<string> {
   const detail = body?.detail
   if (typeof detail === 'string') return detail
   if (Array.isArray(detail)) {
-    return detail.map((error) => `${error.loc.at(-1)}: ${error.msg}`).join('; ')
+    return detail
+      .map((error) => {
+        const field = error.loc?.at(-1)
+        return field ? `${field}: ${error.msg}` : error.msg
+      })
+      .join('; ')
   }
   return `Request failed with status ${response.status}`
 }
