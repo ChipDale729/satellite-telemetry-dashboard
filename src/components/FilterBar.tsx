@@ -8,7 +8,7 @@ interface Props {
 
 export default function FilterBar({ filters, onChange }: Props) {
   return (
-    <div className="filters">
+    <div className="filters" role="search">
       <label>
         Satellite ID
         <input

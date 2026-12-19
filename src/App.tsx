@@ -74,8 +74,9 @@ export default function App() {
 
   // errors here are shown by the form itself
   async function handleAdd(entry: NewTelemetry) {
-    await createTelemetry(entry)
+    const saved = await createTelemetry(entry)
     reload()
+    return saved
   }
 
   async function handleDelete(id: number) {

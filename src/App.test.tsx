@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
@@ -54,7 +54,7 @@ describe('App', () => {
       expect(mockGetTelemetry).toHaveBeenLastCalledWith(expect.anything(), expect.anything(), 20, 20)
     })
 
-    const statusFilter = screen.getAllByLabelText(/health status/i)[1]
+    const statusFilter = within(screen.getByRole('search')).getByLabelText(/health status/i)
     await userEvent.selectOptions(statusFilter, 'critical')
 
     await waitFor(() => {

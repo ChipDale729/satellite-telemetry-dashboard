@@ -125,6 +125,12 @@ button:disabled {
   margin-bottom: 1rem;
 }
 
+.success {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--healthy);
+}
+
 .field-error,
 .error {
   color: var(--critical);

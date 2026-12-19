@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { HEALTH_STATUSES } from '../api'
-import type { HealthStatus, NewTelemetry } from '../api'
+import type { HealthStatus, NewTelemetry, Telemetry } from '../api'
 import { toNewTelemetry, validate } from '../validation'
 import type { FormErrors, FormValues } from '../validation'
 
@@ -14,13 +14,15 @@ const EMPTY_FORM: FormValues = {
 }
 
 interface Props {
-  onAdd: (entry: NewTelemetry) => Promise<void>
+  onAdd: (entry: NewTelemetry) => Promise<Telemetry>
 }
 
 export default function AddTelemetryForm({ onAdd }: Props) {
   const [values, setValues] = useState<FormValues>(EMPTY_FORM)
   const [errors, setErrors] = useState<FormErrors>({})
   const [submitError, setSubmitError] = useState('')
+  // the new row may be hidden by a filter or on another page, so say it worked
+  const [savedMessage, setSavedMessage] = useState('')
   const [saving, setSaving] = useState(false)
 
   async function handleSubmit(event: FormEvent) {
@@ -32,9 +34,11 @@ export default function AddTelemetryForm({ onAdd }: Props) {
 
     setSaving(true)
     setSubmitError('')
+    setSavedMessage('')
     try {
-      await onAdd(toNewTelemetry(values))
+      const saved = await onAdd(toNewTelemetry(values))
       setValues(EMPTY_FORM)
+      setSavedMessage(`Added entry ${saved.id}`)
     } catch (err) {
       setSubmitError(`Couldn't save: ${(err as Error).message}`)
     } finally {
@@ -105,6 +109,7 @@ export default function AddTelemetryForm({ onAdd }: Props) {
       </label>
 
       {submitError && <p className="error">{submitError}</p>}
+      {savedMessage && <p className="success">{savedMessage}</p>}
 
       <button type="submit" disabled={saving}>
         {saving ? 'Saving...' : 'Add entry'}

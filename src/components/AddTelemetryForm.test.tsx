@@ -27,7 +27,7 @@ describe('AddTelemetryForm', () => {
   })
 
   it('sends the entry and clears the form', async () => {
-    const onAdd = vi.fn().mockResolvedValue(undefined)
+    const onAdd = vi.fn().mockResolvedValue({ id: 62 })
     render(<AddTelemetryForm onAdd={onAdd} />)
     const user = await fillValidForm()
 
@@ -41,6 +41,7 @@ describe('AddTelemetryForm', () => {
       status: 'warning',
     })
     expect(screen.getByLabelText(/satellite id/i)).toHaveValue('')
+    expect(screen.getByText('Added entry 62')).toBeInTheDocument()
   })
 
   it('shows the API error and keeps what was typed', async () => {
